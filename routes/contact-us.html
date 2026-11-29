@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact Us | PVR Spinning and Weaving Limited</title>
+    <link rel="stylesheet" href="../assets/css/theme.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/pages.css" />
+  </head>
+  <body>
+    <header class="pv-header">
+      <div class="container header-inner">
+        <a class="brand" href="home.html"
+          ><span class="brand-mark">PV</span
+          ><span
+            ><span class="brand-name" style="color: #000000"
+              >PVR<span style="color: #d8a24a">.</span></span
+            ><span class="brand-sub" style="color: #24577f"
+              >SPINNING &amp; WEAVING</span
+            ></span
+          ></a
+        >
+        <nav class="pv-nav">
+          <a href="home.html">Home</a><a href="about-us.html">About Us</a
+          ><a href="technology-machinery.html">Technology &amp; Machinery</a
+          ><a href="sustainability.html">Sustainability</a
+          ><a href="product-specifications.html">Products</a
+          ><a href="gallery.html">Gallery</a
+          ><a class="active" href="contact-us.html">Contact Us</a>
+        </nav>
+        <button class="pv-menu" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+    <main>
+      <section class="pv-page-hero">
+        <div class="container">
+          <div class="pv-breadcrumb">Home / Contact Us</div>
+          <h1>Contact Us</h1>
+          <p>
+            Connect with PVR Spinning and Weaving Limited for product and
+            partnership enquiries.
+          </p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container pv-contact-grid">
+          <div>
+            <span class="pv-kicker">Get in touch</span>
+            <h2>Let’s start a conversation.</h2>
+            <div class="pv-card">
+              <h3>Registered Office</h3>
+              <p>
+                PVR Chambers, IV Floor<br />6-3-249/2/A, Road No. 1<br />Banjara
+                Hills, Hyderabad – 500 034, India
+              </p>
+            </div>
+            <div class="pv-card" style="margin-top: 16px">
+              <h3>Manufacturing Unit</h3>
+              <p>
+                Door No. 5-70/9, Kondayapalem Road<br />TETALI – 534 218, Tanuku
+                Mandal<br />West Godavari District, Andhra Pradesh, India
+              </p>
+            </div>
+          </div>
+          <form class="pv-form" data-contact-form>
+            <h3>Send an Enquiry</h3>
+            <label for="name">Name</label
+            ><input id="name" name="name" required /><label for="email"
+              >Email</label
+            ><input id="email" name="email" type="email" required /><label
+              for="phone"
+              >Phone</label
+            ><input id="phone" name="phone" /><label for="subject"
+              >Enquiry type</label
+            ><select id="subject" name="subject">
+              <option>General Enquiry</option>
+              <option>Product Specifications</option>
+              <option>Machinery and Technology</option>
+              <option>Sustainability</option>
+              <option>Partnership</option></select
+            ><label for="message">Message</label
+            ><textarea id="message" name="message" rows="5" required></textarea
+            ><button class="btn" type="submit" style="margin-top: 18px">
+              Prepare Email
+            </button>
+            <p style="font-size: 12px; margin-top: 12px">
+              This form opens your email application to send the enquiry.
+            </p>
+          </form>
+        </div>
+      </section>
+      <section class="pv-band">
+        <div class="container pv-grid-3">
+          <article class="pv-card">
+            <h3>Telephone</h3>
+            <p>+91 40 2332 0483</p>
+          </article>
+          <article class="pv-card">
+            <h3>Email</h3>
+            <p><a href="mailto:spg@pvrgroup.com">spg@pvrgroup.com</a></p>
+          </article>
+          <article class="pv-card">
+            <h3>Business Hours</h3>
+            <p>Monday – Saturday<br />By appointment</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="pv-footer">
+      <div class="container pv-footer-grid">
+        <div>
+          <h3>PVR Spinning &amp; Weaving Limited</h3>
+          <p>Quality cotton yarn manufacturing.</p>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul class="pv-footer-links">
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="technology-machinery.html">Technology</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul class="pv-footer-links">
+            <li><a href="product-specifications.html">Products</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact-us.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>spg@pvrgroup.com<br />+91 40 2332 0483</p>
+        </div>
+      </div>
+      <div class="container pv-footer-bottom">
+        © <span id="year">2026</span> PVR Spinning and Weaving Limited
+      </div>
+    </footer>
+    <script src="../assets/js/main.js"></script>
+    <script>
+      document
+        .querySelector(".pv-menu")
+        ?.addEventListener("click", function () {
+          const n = document.querySelector(".pv-nav");
+          n.classList.toggle("open");
+          this.setAttribute(
+            "aria-expanded",
+            String(n.classList.contains("open")),
+          );
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+/* PVR website theme palette */
+:root {
+  /* Core brand colors */
+  --color-primary: #23a5d9;
+  --color-secondary: #24577f;
+  --color-tertiary: #d8a24a;
+  --color-error: #b42318;
+  --color-black: #000000;
+  --color-white: #ffffff;
+
+  /* Semantic aliases for reusable UI efforts */
+  --theme-primary: var(--color-primary);
+  --theme-secondary: var(--color-secondary);
+  --theme-accent: var(--color-tertiary);
+  --theme-error: var(--color-error);
+  --theme-text: var(--color-black);
+  --theme-text-inverse: var(--color-white);
+  --theme-border: #24577f;
+
+  /* Brand highlight aliases */
+  --brand-primary: var(--color-primary);
+  --brand-highlight: var(--color-tertiary);
+
+  /* Existing PVR component aliases */
+  --pv-primary: var(--color-primary);
+  --pv-secondary: var(--color-secondary);
+  --pv-gold: var(--color-tertiary);
+  --pv-green: var(--color-secondary);
+  --pv-mint: #ffffff;
+  --pv-cream: #ffffff;
+}

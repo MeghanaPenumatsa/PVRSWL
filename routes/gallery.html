@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Gallery | PVR Spinning and Weaving Limited</title>
+    <link rel="stylesheet" href="../assets/css/theme.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="stylesheet" href="../assets/css/pages.css" />
+  </head>
+  <body>
+    <header class="pv-header">
+      <div class="container header-inner">
+        <a class="brand" href="home.html"
+          ><span class="brand-mark">PV</span
+          ><span
+            ><span class="brand-name" style="color: #000000"
+              >PVR<span style="color: #d8a24a">.</span></span
+            ><span class="brand-sub" style="color: #24577f"
+              >SPINNING &amp; WEAVING</span
+            ></span
+          ></a
+        >
+        <nav class="pv-nav">
+          <a href="home.html">Home</a><a href="about-us.html">About Us</a
+          ><a href="technology-machinery.html">Technology &amp; Machinery</a
+          ><a href="sustainability.html">Sustainability</a
+          ><a href="product-specifications.html">Products</a
+          ><a class="active" href="gallery.html">Gallery</a
+          ><a href="contact-us.html">Contact Us</a>
+        </nav>
+        <button class="pv-menu" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </header>
+    <main>
+      <section class="pv-page-hero">
+        <div class="container">
+          <div class="pv-breadcrumb">Home / Gallery</div>
+          <h1>Photos &amp; Videos</h1>
+          <p>
+            Explore our manufacturing environment, technology and product
+            journey.
+          </p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="pv-kicker">Photo Gallery</span>
+            <h2>Inside PVR Spinning</h2>
+          </div>
+          <div class="pv-gallery">
+            <figure>
+              <img
+                src="../assets/images/spinning-machine.svg"
+                alt="Spinning machinery illustration"
+              />
+              <figcaption>Ring Spinning</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../assets/images/cotton-fibers.svg"
+                alt="Cotton fibre preparation illustration"
+              />
+              <figcaption>Fibre Preparation</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../assets/images/yarn-cones.svg"
+                alt="Yarn package illustration"
+              />
+              <figcaption>Finished Yarn</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../assets/images/quality-check.svg"
+                alt="Quality laboratory illustration"
+              />
+              <figcaption>Quality Testing</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../assets/images/packaging.svg"
+                alt="Winding and packing illustration"
+              />
+              <figcaption>Winding &amp; Packing</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="../assets/images/hero-cotton.svg"
+                alt="Cotton illustration"
+              />
+              <figcaption>From Cotton to Yarn</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <section class="pv-band">
+        <div class="container">
+          <div class="section-heading">
+            <span class="pv-kicker">Video Gallery</span>
+            <h2>Watch Our Story</h2>
+          </div>
+          <div class="pv-grid-3">
+            <article class="video-card">
+              <div>
+                <div class="play">▶</div>
+                <strong>Inside the Mill</strong>
+                <p>Company video placeholder</p>
+              </div>
+            </article>
+            <article class="video-card">
+              <div>
+                <div class="play">▶</div>
+                <strong>Machinery in Action</strong>
+                <p>Process video placeholder</p>
+              </div>
+            </article>
+            <article class="video-card">
+              <div>
+                <div class="play">▶</div>
+                <strong>Sustainability Initiatives</strong>
+                <p>Solar &amp; resource video placeholder</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="pv-footer">
+      <div class="container pv-footer-grid">
+        <div>
+          <h3>PVR Spinning &amp; Weaving Limited</h3>
+          <p>Our manufacturing story.</p>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul class="pv-footer-links">
+            <li><a href="about-us.html">About Us</a></li>
+            <li><a href="technology-machinery.html">Technology</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Explore</h3>
+          <ul class="pv-footer-links">
+            <li><a href="product-specifications.html">Products</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact-us.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p>spg@pvrgroup.com<br />+91 40 2332 0483</p>
+        </div>
+      </div>
+      <div class="container pv-footer-bottom">
+        © <span id="year">2026</span> PVR Spinning and Weaving Limited
+      </div>
+    </footer>
+    <script src="../assets/js/main.js"></script>
+    <script>
+      document
+        .querySelector(".pv-menu")
+        ?.addEventListener("click", function () {
+          const n = document.querySelector(".pv-nav");
+          n.classList.toggle("open");
+          this.setAttribute(
+            "aria-expanded",
+            String(n.classList.contains("open")),
+          );
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+1. In home.html page - i want these changes
+1.1 make PVR SPINNING AND WEAVING LIMITED IN BIGGER FONT AND precision cotton yarn purposeful manufacturing. in sa little smaller font.
+1.2 remove ABOUT PVR sub head
+1.3 remove everything about sustainability
+1.4 in conact details - phone number and email should be on top and then address at the bottom
+
+
+2. in about-us.html 
+2.1 make font size bigger of OUR COMPANY
+
+
+3. in technology-machinery.html
+3.1 Make UNIT 1 and UNIT 2  sub headfont size bigger 
+3.2 Make PLANT ENVIRONMENT sub head font size bigger
+
+
+4. In sustainability.html page 
+4.1 Make SOLAR POWER GENERATION, WATER HARVESTING, SAFETY & ENVIRONMENT subheads font bigger size 
