@@ -16,3 +16,5 @@
 
 4. In sustainability.html page 
 4.1 Make SOLAR POWER GENERATION, WATER HARVESTING, SAFETY & ENVIRONMENT subheads font bigger size 
+
+5. add wroker safety and training
