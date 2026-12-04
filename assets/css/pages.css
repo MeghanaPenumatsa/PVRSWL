@@ -367,18 +367,29 @@ main h2 {
   outline: 2px solid #f0c778;
   outline-offset: 4px;
 }
-.pv-map-link {
-  color: inherit;
+.pv-map-link,
+.pv-footer a[href^="tel:"],
+.pv-footer a[href^="mailto:"] {
   text-decoration: underline;
   text-decoration-color: currentColor;
   text-underline-offset: 3px;
 }
-.pv-map-link:hover {
+.pv-map-link:hover,
+.pv-footer a[href^="tel:"]:hover,
+.pv-footer a[href^="mailto:"]:hover {
   text-decoration-thickness: 2px;
 }
-.pv-map-link:focus-visible {
+.pv-map-link:focus-visible,
+.pv-footer a[href^="tel:"]:focus-visible,
+.pv-footer a[href^="mailto:"]:focus-visible {
   outline: 2px solid var(--pv-gold);
   outline-offset: 3px;
+}
+.pv-footer .pv-map-link,
+.pv-footer a[href^="tel:"],
+.pv-footer a[href^="mailto:"] {
+  text-decoration-color: rgba(255, 255, 255, 0.5);
+  text-decoration-style: dotted;
 }
 .pv-form {
   background: #ffffff;
