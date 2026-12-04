@@ -473,8 +473,7 @@ main h2 {
 .about-us-page .pv-band {
   padding: 40px 0;
 }
-.about-introduction-layout,
-.about-values-layout {
+.about-introduction-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
   gap: 48px;
@@ -489,19 +488,8 @@ main h2 {
   border: 1px solid rgba(36, 87, 127, 0.12);
   border-radius: 8px;
 }
-.about-values-layout {
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-}
-.about-values-image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 16px 38px rgba(36, 87, 127, 0.16);
-}
 @media (max-width: 900px) {
-  .about-introduction-layout,
-  .about-values-layout {
+  .about-introduction-layout {
     grid-template-columns: 1fr;
     gap: 28px;
   }
