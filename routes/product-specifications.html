@@ -12,8 +12,26 @@ permalink: /products
     <link rel="stylesheet" href="../assets/css/style.css" />
     <link rel="stylesheet" href="../assets/css/pages.css" />
     <style>
+      .product-intro-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+        gap: 48px;
+        align-items: center;
+      }
       .pv-product-intro {
-        grid-column: 1 / -1;
+        margin-bottom: 0;
+      }
+      .product-intro-photo,
+      .product-controlled-photo {
+        margin: 0;
+      }
+      .product-intro-photo img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 16px 38px rgba(36, 87, 127, 0.16);
       }
       .product-quality-heading {
         position: relative;
@@ -65,19 +83,31 @@ permalink: /products
         text-align: left;
       }
       .pv-band .pv-grid-2 {
-        max-width: 735px;
+        max-width: 1000px;
         margin-left: auto;
         margin-right: auto;
-        grid-template-columns: repeat(2, 340px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         justify-content: center;
         align-items: stretch;
       }
+      .pv-band.product-yarn-types {
+        padding: 48px 0;
+        background: #f7f9fb;
+      }
       .pv-band .pv-card {
+        box-sizing: border-box;
+        width: auto;
+        height: auto;
         margin: 0;
+        padding: 30px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        text-align: center;
+        justify-content: flex-start;
+        text-align: left;
+        background: #ffffff;
+        border: 1px solid #dce5eb;
+        border-top: 3px solid var(--pv-gold);
+        box-shadow: none;
       }
       .pv-band .pv-card h3,
       .pv-band .pv-card p {
@@ -91,11 +121,44 @@ permalink: /products
       }
       .pv-band .pv-card p {
         margin: 0;
+        color: #526779;
+      }
+      .product-controlled-grid {
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      }
+      .product-controlled-copy h2 {
+        margin-bottom: 22px;
+      }
+      .product-controlled-photo img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 6 / 5;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: 0 16px 38px rgba(36, 87, 127, 0.16);
+      }
+      .product-controlled-photo figcaption {
+        margin-top: 10px;
+        color: #526779;
+        font-size: 13px;
+      }
+      @media (max-width: 900px) {
+        .product-intro-grid,
+        .product-controlled-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .product-intro-photo img {
+          max-height: 420px;
+        }
+        .product-controlled-photo img {
+          max-height: 420px;
+        }
       }
       @media (max-width: 760px) {
         .pv-band .pv-grid-2 {
-          max-width: 340px;
-          grid-template-columns: 340px;
+          max-width: 600px;
+          grid-template-columns: 1fr;
         }
       }
       @media (max-width: 700px) {
@@ -140,19 +203,29 @@ permalink: /products
       </section>
       <section class="section">
         <div class="container">
-          <div class="section-heading pv-product-intro">
-            <span class="pv-kicker">Product range</span>
-            <h2>100% cotton yarn specifications</h2>
-            <p>
-              At PVR Spinning and Weaving Limited, we specialize in manufacturing
-              high-quality 100% Cotton Combed and Carded Compact Warp Yarns in a
-              diverse range of counts. Equipped with world-class European machinery
-              and advanced quality control systems, our manufacturing facilities
-              ensure consistent yarn quality, superior strength, and precision in
-              every stage of production. With an unwavering commitment to quality,
-              reliability, and customer satisfaction, we cater to the diverse
-              requirements of both domestic and international textile markets.
-            </p>
+          <div class="product-intro-grid">
+            <div class="section-heading pv-product-intro">
+              <span class="pv-kicker">Product range</span>
+              <h2>100% cotton yarn specifications</h2>
+              <p>
+                At PVR Spinning and Weaving Limited, we specialize in manufacturing
+                high-quality 100% Cotton Combed and Carded Compact Warp Yarns in a
+                diverse range of counts. Equipped with world-class European machinery
+                and advanced quality control systems, our manufacturing facilities
+                ensure consistent yarn quality, superior strength, and precision in
+                every stage of production. With an unwavering commitment to quality,
+                reliability, and customer satisfaction, we cater to the diverse
+                requirements of both domestic and international textile markets.
+              </p>
+            </div>
+            <figure class="product-intro-photo">
+              <img
+                src="../processed_images/products/100-percent-cotton-yarn-specifications/winding-heads-carrying-cream-yarn-packages-pvr-facility-15.png"
+                alt="Winding heads carrying cream yarn packages"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
           </div>
           <div class="product-quality-heading">
             <h3>Yarn Quality Parameters</h3>
@@ -188,7 +261,7 @@ permalink: /products
           </div>
         </div>
       </section>
-      <section class="pv-band">
+      <section class="pv-band product-yarn-types">
         <div class="container pv-grid-2">
           <article class="pv-card">
             <h3>Combed Yarn</h3>
@@ -198,17 +271,27 @@ permalink: /products
             </p>
           </article>
           <article class="pv-card">
+            <h3>Carded Compact Warp Yarns</h3>
             <p>
-              <strong>Carded Compact Warp Yarns:</strong> Manufactured using compact spinning technology, offering enhanced strength, reduced hairiness, consistent quality and cost-efficiency for a wide range of textile applications.
+              Manufactured using compact spinning technology, offering enhanced strength, reduced hairiness, consistent quality and cost-efficiency for a wide range of textile applications.
             </p>
           </article>
         </div>
       </section>
       <section class="section">
-        <div class="container pv-grid-2">
-          <div>
+        <div class="container pv-grid-2 product-controlled-grid">
+          <div class="product-controlled-copy">
             <span class="pv-kicker">Quality assurance</span>
             <h2>Controlled from fibre to package</h2>
+            <figure class="product-controlled-photo">
+              <img
+                src="../processed_images/products/controlled-from-fibre-to-package/blue-winding-heads-and-wound-yarn-booklet-06-66.png"
+                alt="Blue winding heads and wound yarn"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>Winding heads prepare yarn packages for consistent handling.</figcaption>
+            </figure>
           </div>
           <div>
             <ul class="pv-list">
