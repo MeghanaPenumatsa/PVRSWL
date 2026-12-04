@@ -1,6 +1,6 @@
 /* Offline-capable interactions; no tracking, frameworks, or network calls. */
 (()=>{'use strict';
-const localRouteFiles={'/':'home.html','/about-us':'about-us.html','/technology-machinery':'technology-machinery.html','/manufacturing':'manufacturing.html','/sustainability':'sustainability.html','/products':'product-specifications.html','/gallery':'gallery.html','/contact-us':'contact-us.html'};
+const localRouteFiles={'/':'home.html','/about-us':'about-us.html','/technology-machinery':'technology-machinery.html','/sustainability':'sustainability.html','/products':'product-specifications.html','/gallery':'gallery.html','/contact-us':'contact-us.html'};
 if(location.protocol==='file:'||location.pathname.includes('/routes/')){document.querySelectorAll('a[href^="/"]').forEach(a=>{const target=localRouteFiles[a.getAttribute('href')];if(target)a.setAttribute('href',target);});}
 const menu=document.querySelector('[data-menu-toggle]'),nav=document.querySelector('[data-nav]');
 if(menu&&nav){menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));}
