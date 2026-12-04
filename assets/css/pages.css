@@ -531,7 +531,7 @@ main h2 {
   background: #ffffff;
 }
 .machinery-page-introduction {
-  max-width: 980px;
+  max-width: none;
   margin: 0 0 44px;
   color: #526779;
   line-height: 1.75;
@@ -542,7 +542,7 @@ main h2 {
 }
 .process-chart-heading {
   margin-bottom: 20px;
-  text-align: center;
+  text-align: left;
 }
 .process-chart-heading h2 {
   margin: 4px 0 0;
@@ -656,7 +656,7 @@ main h2 {
   font-style: italic;
 }
 .machinery-catalogue-heading {
-  max-width: 800px;
+  max-width: none;
 }
 .machinery-catalogue-heading h2 {
   margin: 8px 0 14px;
