@@ -157,8 +157,11 @@ main h2 {
 .pv-card {
   background: #ffffff;
   border: 1px solid #ffffff;
+  box-sizing: border-box;
+  width: 340px;
+  height: 300px;
+  margin-left: auto;
   padding: 28px;
-  height: 100%;
   box-shadow: 0 12px 35px #000000;
 }
 .pv-card h3 {
@@ -934,6 +937,8 @@ main h2 {
   }
   .pv-card {
     padding: 22px;
+    width: 100%;
+    height: auto;
   }
   .pv-header .brand img {
     width: 132px;
@@ -1041,4 +1046,24 @@ main h2 {
   .machinery-nav-button {
     transition: none;
   }
+}
+.worker-practices-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  align-items: start;
+}
+.worker-practices-card {
+  height: 390px;
+  width: 340px;
+}
+.worker-practices-card h3 {
+  margin: 0 0 12px;
+}
+.worker-practices-card .pv-list li {
+  padding: 7px 0;
+}
+/* Full-width opening introduction on the product page */
+.pv-product-intro,
+.pv-product-intro p {
+  max-width: none;
+  width: 100%;
 }

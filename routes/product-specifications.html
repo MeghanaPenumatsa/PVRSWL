@@ -10,6 +10,103 @@ permalink: /products
     <link rel="stylesheet" href="../assets/css/theme.css" />
     <link rel="stylesheet" href="../assets/css/style.css" />
     <link rel="stylesheet" href="../assets/css/pages.css" />
+    <style>
+      .pv-product-intro {
+        grid-column: 1 / -1;
+      }
+      .product-quality-heading {
+        position: relative;
+        margin: 8px 0 18px;
+        text-align: center;
+      }
+      .product-quality-heading h3 {
+        margin: 0;
+        color: var(--color-secondary);
+        font-size: clamp(22px, 3vw, 30px);
+      }
+      .product-quality-heading p {
+        position: absolute;
+        right: 0;
+        bottom: 2px;
+        margin: 0;
+        color: #526779;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .product-quality-table-wrap {
+        overflow-x: auto;
+        border: 1px solid #213f62;
+      }
+      .product-quality-table {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: collapse;
+        color: #111111;
+        font-size: 14px;
+        line-height: 1.25;
+      }
+      .product-quality-table th,
+      .product-quality-table td {
+        height: 32px;
+        padding: 5px 8px;
+        border: 1px solid #213f62;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .product-quality-table thead th {
+        background: #dceaf5;
+        font-weight: 800;
+      }
+      .product-quality-table tbody th {
+        width: 20%;
+        background: #f1f6fa;
+        font-weight: 700;
+        text-align: left;
+      }
+      .pv-band .pv-grid-2 {
+        max-width: 735px;
+        margin-left: auto;
+        margin-right: auto;
+        grid-template-columns: repeat(2, 340px);
+        justify-content: center;
+        align-items: stretch;
+      }
+      .pv-band .pv-card {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+      .pv-band .pv-card h3,
+      .pv-band .pv-card p {
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      .pv-band .pv-card h3 {
+        margin: 0 0 10px;
+        color: var(--pv-green);
+      }
+      .pv-band .pv-card p {
+        margin: 0;
+      }
+      @media (max-width: 760px) {
+        .pv-band .pv-grid-2 {
+          max-width: 340px;
+          grid-template-columns: 340px;
+        }
+      }
+      @media (max-width: 700px) {
+        .product-quality-heading {
+          text-align: left;
+        }
+        .product-quality-heading p {
+          position: static;
+          margin-top: 6px;
+        }
+      }
+    </style>
   </head>
   <body>
     <header class="pv-header">
@@ -21,12 +118,13 @@ permalink: /products
           />
         </a>
         <nav class="pv-nav">
-          <a href="/">Home</a><a href="/about-us">About Us</a
-          ><a href="/technology-machinery">Technology &amp; Machinery</a
-          ><a href="/sustainability">Sustainability</a
-          ><a class="active" href="/products">Products</a
-          ><a href="/gallery">Gallery</a
-          ><a href="/contact-us">Contact Us</a>
+          <a href="/">Home</a><a href="/about-us">About Us</a>
+          <a href="/technology-machinery">Technology &amp; Machinery</a>
+          <a href="/sustainability">Sustainability</a>
+          <a class="active" href="/products">Products</a>
+          <a href="/business-opportunities">Business Opportunities</a>
+          <a href="/gallery">Gallery</a>
+          <a href="/contact-us">Contact Us</a>
         </nav>
         <button class="pv-menu" type="button" aria-label="Open menu">☰</button>
       </div>
@@ -41,64 +139,56 @@ permalink: /products
       </section>
       <section class="section">
         <div class="container">
-          <div class="section-heading">
+          <div class="section-heading pv-product-intro">
             <span class="pv-kicker">Product range</span>
             <h2>100% cotton yarn specifications</h2>
             <p>
-              The counts and product categories below are drawn from the company
-              materials. Final technical parameters should be confirmed with the
-              mill for each order.
+              At PVR Spinning and Weaving Limited, we specialize in manufacturing
+              high-quality 100% Cotton Combed and Carded Compact Warp Yarns in a
+              diverse range of counts. Equipped with world-class European machinery
+              and advanced quality control systems, our manufacturing facilities
+              ensure consistent yarn quality, superior strength, and precision in
+              every stage of production. With an unwavering commitment to quality,
+              reliability, and customer satisfaction, we cater to the diverse
+              requirements of both domestic and international textile markets.
             </p>
           </div>
-          <div class="pv-table-wrap">
-            <table class="pv-table">
+          <div class="product-quality-heading">
+            <h3>Yarn Quality Parameters</h3>
+            <p>Dt: 25-11-2026</p>
+          </div>
+          <div class="product-quality-table-wrap" tabindex="0" aria-label="Yarn quality parameters by yarn count">
+            <table class="product-quality-table">
               <thead>
                 <tr>
-                  <th>Product</th>
-                  <th>Count range</th>
-                  <th>Fibre</th>
-                  <th>Application</th>
+                  <th scope="col">Yarn Quality Parameters</th>
+                  <th scope="col">50/1 CCW</th>
+                  <th scope="col">60/1CCW</th>
+                  <th scope="col">40/1CCW</th>
+                  <th scope="col">32/1CKW</th>
+                  <th scope="col">16/1CKW</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>Cotton Combed Compact Warp Yarn</td>
-                  <td>Ne 40/1 and Ne 50/1</td>
-                  <td>100% cotton</td>
-                  <td>Warp</td>
-                </tr>
-                <tr>
-                  <td>Cotton Combed Warp Yarn</td>
-                  <td>Ne 40/1</td>
-                  <td>100% cotton</td>
-                  <td>Warp</td>
-                </tr>
-                <tr>
-                  <td>Cotton Carded Warp Yarn</td>
-                  <td>Ne 30/1 to Ne 32/1</td>
-                  <td>100% cotton</td>
-                  <td>Warp</td>
-                </tr>
-                <tr>
-                  <td>Cotton Combed Compact Warp Yarn</td>
-                  <td>Ne 30/1 to Ne 60/1</td>
-                  <td>100% cotton</td>
-                  <td>Warp</td>
-                </tr>
+                <tr><th scope="row">Nominal Count</th><td>50/1 CCW</td><td>60/1CCW</td><td>40/1CCW</td><td>32/1CKW</td><td>16/1CKW</td></tr>
+                <tr><th scope="row">Actual Count</th><td>50.3</td><td>60.3</td><td>41.5</td><td>32.5</td><td>16.3</td></tr>
+                <tr><th scope="row">Count CV%</th><td>&lt; 1.20</td><td>&lt; 1.30</td><td>&lt; 1.20</td><td>&lt; 1.20</td><td>&lt; 1.20</td></tr>
+                <tr><th scope="row">C.S.P</th><td>&gt; 3250</td><td>&gt; 3100</td><td>&gt; 2650</td><td>&gt; 3000</td><td>&gt; 2750</td></tr>
+                <tr><th scope="row">Strength CV%</th><td>&lt; 4.5</td><td>&lt; 4.5</td><td>&lt; 4.5</td><td>&lt; 4.5</td><td>&lt; 4.5</td></tr>
+                <tr><th scope="row">U%</th><td>&lt; 10</td><td>&lt; 10.50</td><td>&lt; 13.00</td><td>&lt; 12.30</td><td>&lt; 9.75</td></tr>
+                <tr><th scope="row">Total IPI</th><td>&lt; 70</td><td>&lt; 100</td><td>&lt; 1650</td><td>&lt; 1050</td><td>&lt; 100</td></tr>
+                <tr><th scope="row">classimat</th><td>&lt; 125</td><td>&lt; 150</td><td>&lt; 800</td><td>&lt; 550</td><td>&lt; 400</td></tr>
+                <tr><th scope="row">RKM</th><td>&gt; 19.5</td><td>&gt; 19.0</td><td>&gt; 16.50</td><td>&gt; 16.0</td><td>&gt; 17.20</td></tr>
+                <tr><th scope="row">Hairiness index</th><td>&lt; 4.50</td><td>&lt; 4.50</td><td>&lt; 4.50</td><td>&lt; 5.4</td><td>&lt; 6.80</td></tr>
+                <tr><th scope="row">TPI</th><td>29.10</td><td>33.00</td><td>27.50</td><td>23.60</td><td>27.50</td></tr>
+                <tr><th scope="row">Elongation</th><td>4.50</td><td>4.50</td><td>4.50</td><td>4.50</td><td>4.50</td></tr>
               </tbody>
             </table>
           </div>
         </div>
       </section>
       <section class="pv-band">
-        <div class="container pv-grid-3">
-          <article class="pv-card">
-            <h3>Combed Compact Yarn</h3>
-            <p>
-              Produced with compact-spinning technology for controlled fibre
-              structure, lower hairiness and consistent downstream performance.
-            </p>
-          </article>
+        <div class="container pv-grid-2">
           <article class="pv-card">
             <h3>Combed Yarn</h3>
             <p>
@@ -107,10 +197,8 @@ permalink: /products
             </p>
           </article>
           <article class="pv-card">
-            <h3>Carded Yarn</h3>
             <p>
-              Carded cotton warp yarn provides a dependable option for
-              applications within the supported count range.
+              <strong>Carded Compact Warp Yarns:</strong> Manufactured using compact spinning technology, offering enhanced strength, reduced hairiness, consistent quality and cost-efficiency for a wide range of textile applications.
             </p>
           </article>
         </div>
@@ -129,7 +217,6 @@ permalink: /products
               <li>Comprehensive textile laboratory testing</li>
               <li>Wet and dry splicing for winding</li>
             </ul>
-            <a class="btn" href="/contact-us">Request an Inquiry</a>
           </div>
         </div>
       </section>
