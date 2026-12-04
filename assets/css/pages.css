@@ -1266,18 +1266,84 @@ main h2 {
   }
 }
 .worker-practices-grid {
-  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
 }
-.worker-practices-card {
-  height: 390px;
-  width: 340px;
+.sustainability-solar-photo {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 16px 38px rgba(36, 87, 127, 0.16);
 }
-.worker-practices-card h3 {
-  margin: 0 0 12px;
+.sustainability-solar-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
-.worker-practices-card .pv-list li {
-  padding: 7px 0;
+.sustainability-solar-photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 42px 24px 22px;
+  background: linear-gradient(transparent, rgba(5, 24, 39, 0.78));
+  color: #ffffff;
+}
+.sustainability-solar-photo figcaption strong,
+.sustainability-solar-photo figcaption span {
+  display: block;
+}
+.sustainability-solar-photo figcaption strong {
+  color: #ffffff;
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1;
+}
+.sustainability-solar-photo figcaption span {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sustainability-water-photo {
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(36, 87, 127, 0.12);
+}
+.sustainability-water-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sustainability-water-content h3 {
+  margin: 24px 0 10px;
+  color: var(--pv-green);
+}
+.worker-practices-photo {
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 16px 38px rgba(36, 87, 127, 0.16);
+}
+.worker-practices-image {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.worker-practices-list {
+  margin-top: 12px;
+}
+@media (max-width: 900px) {
+  .worker-practices-grid {
+    grid-template-columns: 1fr;
+  }
 }
 /* Full-width opening introduction on the product page */
 .pv-product-intro,
