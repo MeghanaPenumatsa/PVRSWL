@@ -344,6 +344,19 @@ main h2 {
   outline: 2px solid #f0c778;
   outline-offset: 4px;
 }
+.pv-map-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+.pv-map-link:hover {
+  text-decoration-thickness: 2px;
+}
+.pv-map-link:focus-visible {
+  outline: 2px solid var(--pv-gold);
+  outline-offset: 3px;
+}
 .pv-form {
   background: #ffffff;
   border: 1px solid #ffffff;
