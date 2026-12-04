@@ -536,6 +536,125 @@ main h2 {
   color: #526779;
   line-height: 1.75;
 }
+.process-chart {
+  margin: 0 0 64px;
+  color: #142f51;
+}
+.process-chart-heading {
+  margin-bottom: 20px;
+  text-align: center;
+}
+.process-chart-heading h2 {
+  margin: 4px 0 0;
+  color: var(--color-secondary);
+  font-size: clamp(26px, 3vw, 36px);
+}
+.process-flow-scroll {
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+.process-flow {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  min-width: 900px;
+  gap: 7px;
+}
+.process-phase {
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+}
+.process-phase-blowroom {
+  grid-column: 1 / span 2;
+  background: #e2f3ec;
+  color: #087c53;
+}
+.process-phase-preparatory {
+  grid-column: 3 / span 6;
+  background: #e5eef7;
+  color: var(--color-secondary);
+}
+.process-phase-spinning {
+  grid-column: 9 / span 2;
+  background: #fbefd9;
+  color: #a96500;
+}
+.process-steps {
+  display: contents;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.process-steps li {
+  display: flex;
+  min-height: 72px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 5px;
+  border: 1px solid #d6e2ee;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #142f51;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+.process-steps li span {
+  color: var(--color-secondary);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+}
+.process-table-scroll {
+  overflow-x: auto;
+  border-radius: 7px;
+  outline-offset: 3px;
+}
+.process-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.process-table th,
+.process-table td {
+  padding: 8px 14px;
+  border-right: 1px solid #d5e2ed;
+  text-align: left;
+  vertical-align: middle;
+}
+.process-table th:last-child,
+.process-table td:last-child {
+  border-right: 0;
+}
+.process-table thead th {
+  background: #dceaf5;
+  color: var(--color-secondary);
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+}
+.process-table tbody th {
+  width: 26%;
+  color: var(--color-secondary);
+  font-weight: 800;
+}
+.process-table tbody tr:nth-child(even) {
+  background: #f0f5f9;
+}
+.process-chart-note {
+  margin: 9px 0 0;
+  color: #526779;
+  font-size: 13px;
+  font-style: italic;
+}
 .machinery-catalogue-heading {
   max-width: 800px;
 }
