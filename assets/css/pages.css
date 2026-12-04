@@ -244,8 +244,105 @@ main h2 {
 }
 .pv-contact-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 50px;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.pv-contact-intro {
+  max-width: 700px;
+  margin-bottom: 36px;
+}
+.pv-contact-intro h2 {
+  margin: 10px 0 12px;
+}
+.pv-contact-intro p {
+  max-width: 600px;
+  margin-bottom: 0;
+}
+.pv-contact-offices,
+.pv-contact-details {
+  border-radius: 6px;
+  padding: clamp(26px, 4vw, 42px);
+}
+.pv-contact-offices {
+  border: 1px solid #dce5eb;
+  background: #f7f9fb;
+}
+.pv-contact-offices h3,
+.pv-contact-details h3 {
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+.pv-office + .pv-office {
+  border-top: 1px solid #dce5eb;
+  margin-top: 24px;
+  padding-top: 24px;
+}
+.pv-office h4 {
+  margin-bottom: 8px;
+  color: var(--pv-green);
+  font-size: 16px;
+}
+.pv-office address {
+  color: #425466;
+  font-style: normal;
+  line-height: 1.8;
+}
+.pv-contact-details {
+  background: var(--pv-green);
+  color: #ffffff;
+}
+.pv-contact-overline {
+  display: block;
+  margin-bottom: 8px;
+  color: #f0c778;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.pv-contact-details h3 {
+  color: #ffffff;
+}
+.pv-contact-list {
+  margin: 0;
+}
+.pv-contact-list > div {
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 17px 0;
+}
+.pv-contact-list dt {
+  margin-bottom: 4px;
+  color: #d7e5ef;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pv-contact-list dd {
+  margin: 0;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.pv-contact-list dd span {
+  display: block;
+  color: #d7e5ef;
+  font-size: 14px;
+  font-weight: 400;
+}
+.pv-contact-list a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+  text-underline-offset: 3px;
+}
+.pv-contact-list a:hover {
+  text-decoration-color: #ffffff;
+}
+.pv-contact-list a:focus-visible {
+  outline: 2px solid #f0c778;
+  outline-offset: 4px;
 }
 .pv-form {
   background: #ffffff;
@@ -275,8 +372,25 @@ main h2 {
 }
 .pv-footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
-  gap: 35px;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 90px;
+}
+.pv-footer-main {
+  display: grid;
+  gap: 28px;
+}
+.pv-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+.pv-footer-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+.pv-footer-contact-details {
+  grid-column: 1 / -1;
 }
 .pv-footer h3 {
   color: #ffffff;
@@ -951,6 +1065,13 @@ main h2 {
     min-height: 96px;
     padding: 16px;
   }
+  .business-introduction,
+  .business-closing {
+    padding: 48px 0;
+  }
+  .business-commercial-grid {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 700px) {
   .textile-milestones {
@@ -1032,7 +1153,11 @@ main h2 {
   .machinery-category-heading {
     font-size: 26px;
   }
+  .machinery-divider {
+    display: none;
+  }
   .machinery-category-controls {
+    flex-direction: column;
     gap: 10px;
   }
   .machinery-nav-button {
@@ -1066,4 +1191,130 @@ main h2 {
 .pv-product-intro p {
   max-width: none;
   width: 100%;
+}
+.business-introduction,
+.business-introduction p {
+  max-width: none;
+  width: 100%;
+}
+.business-section-heading {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+.business-section-heading h2 {
+  margin: 8px 0 0;
+}
+.business-market-grid {
+  align-items: stretch;
+}
+.business-market-card {
+  min-height: 220px;
+  padding: 28px;
+  border: 1px solid rgba(36, 87, 127, 0.14);
+  border-top: 4px solid var(--pv-gold);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(36, 87, 127, 0.08);
+}
+.business-market-card strong {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--pv-green);
+  font-size: 38px;
+  line-height: 1;
+}
+.business-market-card h3,
+.business-term-card h3 {
+  margin: 0 0 10px;
+}
+.business-market-card p,
+.business-term-card p {
+  margin: 0;
+}
+.business-commercial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.business-term-card {
+  position: relative;
+  min-height: 0;
+  padding: 8px 28px 8px 76px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+.business-term-number {
+  position: absolute;
+  top: 8px;
+  left: 28px;
+  color: var(--pv-gold);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+.business-closing {
+  max-width: 860px;
+  padding: 72px 0;
+  text-align: center;
+}
+.business-closing h2 {
+  margin: 10px 0 18px;
+  color: #ffffff;
+}
+.business-closing p {
+  max-width: 760px;
+  margin: 0 auto 24px;
+}
+.core-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.core-value-card {
+  min-height: 220px;
+  padding: 28px;
+  border: 1px solid rgba(36, 87, 127, 0.14);
+  border-top: 3px solid var(--pv-gold);
+  border-radius: 8px;
+  background: linear-gradient(145deg, #ffffff, #fbfcfd);
+  box-shadow: 0 10px 28px rgba(36, 87, 127, 0.08);
+}
+.core-value-index {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(216, 162, 74, 0.16);
+  color: var(--pv-green);
+  font-size: 13px;
+  font-weight: 900;
+}
+.core-value-card h3 {
+  margin: 20px 0 9px;
+  color: var(--pv-green);
+  font-size: 21px;
+  line-height: 1.25;
+}
+.core-value-card p {
+  margin: 0;
+  color: #53616d;
+  font-size: 15px;
+  line-height: 1.65;
+}
+@media (max-width: 900px) {
+  .core-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .core-values-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .core-value-card {
+    min-height: 0;
+    padding: 24px;
+  }
 }
