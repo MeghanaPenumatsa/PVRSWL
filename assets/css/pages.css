@@ -998,6 +998,9 @@ main h2 {
   color: var(--color-secondary);
   font-size: 16px;
 }
+.machinery-installed {
+  min-height: 10rem;
+}
 .machinery-detail-list {
   margin: 0;
   padding: 0;
@@ -1032,6 +1035,14 @@ main h2 {
   margin-top: 28px;
   padding-top: 20px;
   border-top: 1px solid #dce4eb;
+}
+@media (max-width: 1023px) {
+  .machinery-category-heading {
+    min-height: 2.4em;
+  }
+  .machinery-installed {
+    min-height: 14rem;
+  }
 }
 .machinery-nav-button {
   min-width: 112px;
