@@ -199,6 +199,18 @@ permalink: /technology-machinery
           unit1: {
             label: "Unit 1",
             description: "Equipped with advanced spinning machinery and precision-engineered textile processing systems, Unit 1 is designed to ensure efficient fibre processing, consistent yarn production and stringent quality control at every stage of manufacturing.",
+            photos: {
+              "01": [{ src: "../processed_images/technology-machinery/unit-1/01-blowroom-fibre-preparation/i-scan-blue-unit-beside-fibre-preparation-equipment-pvr-facility-33.png", alt: "i-Scan blue unit beside fibre preparation equipment" }],
+              "02": [{ src: "../processed_images/technology-machinery/unit-1/02-carding/carding-aisle-with-blue-and-white-sliver-cans-pvr-facility-06.png", alt: "Carding aisle with blue and white sliver cans" }],
+              "03": [{ src: "../processed_images/technology-machinery/unit-1/03-draw-frame-lap-preparation/rieter-draw-frame-beside-sliver-cans-brochure-05-45.png", alt: "Rieter draw frame beside sliver cans" }],
+              "04": [{ src: "../processed_images/technology-machinery/unit-1/04-combing/rows-of-green-rieter-machines-carrying-cotton-laps-pvr-facility-10.png", alt: "Rows of green Rieter machines carrying cotton laps" }],
+              "05": [{ src: "../processed_images/technology-machinery/unit-1/05-speed-frame/central-aisle-at-a-saurer-ser-68-machine-pvr-facility-08.png", alt: "Central aisle at a Saurer SER 68 speed frame" }],
+              "06": [{ src: "../processed_images/technology-machinery/unit-1/06-ring-spinning/rieter-k-441-machine-ends-along-an-aisle-pvr-facility-14.png", alt: "Rieter K 441 ring spinning machine ends along an aisle" }],
+              "07": [{ src: "../processed_images/technology-machinery/unit-1/07-winding/operator-working-in-a-winding-aisle-pvr-facility-17.png", alt: "Operator working in a winding aisle" }],
+              "08": [{ src: "../processed_images/technology-machinery/unit-1/08-yarn-handling-conditioning/worker-wrapping-finished-yarn-packages-pvr-facility-19.png", alt: "Worker wrapping finished yarn packages" }],
+              "09": [{ src: "../processed_images/technology-machinery/unit-1/09-quality-control-testing/monochrome-detail-of-wound-yarn-packages-booklet-02-12.png", alt: "Monochrome close-up detail of wound yarn packages" }],
+              "10": [{ src: "../processed_images/technology-machinery/unit-1/10-humidification/white-and-blue-ducted-processing-machine-booklet-06-67.png", alt: "White and blue ducted processing machine" }]
+            },
             categories: {
               "01": ["Trützschler Blowroom Line with Bale Plucker", "i-Scan Contamination Detection System", "Vetal Contamination Clearer"],
               "02": ["Trützschler DK800 & TC5/1 Carding Machines"],
@@ -215,6 +227,18 @@ permalink: /technology-machinery
           unit2: {
             label: "Unit 2",
             description: "Unit 2 integrates modern spinning, compact spinning and automated winding technologies, supported by advanced contamination control, quality testing and environmental management systems.",
+            photos: {
+              "01": [{ src: "../processed_images/technology-machinery/unit-2/01-blowroom-fibre-preparation/cotton-bales-laid-out-beneath-an-opening-machine-pvr-facility-04.png", alt: "Cotton bales laid out beneath an opening machine" }],
+              "02": [{ src: "../processed_images/technology-machinery/unit-2/02-carding/trutzschler-card-with-enclosed-fibre-feed-brochure-05-44.png", alt: "Trützschler card with an enclosed fibre feed" }],
+              "03": [{ src: "../processed_images/technology-machinery/unit-2/03-draw-frame-lap-preparation/rieter-machines-with-orange-sliver-cans-pvr-facility-07.png", alt: "Rieter machines with orange sliver cans" }],
+              "04": [{ src: "../processed_images/technology-machinery/unit-2/04-combing/rieter-comber-on-the-production-floor-brochure-06-49.png", alt: "Rieter comber on the production floor" }],
+              "05": [{ src: "../processed_images/technology-machinery/unit-2/05-speed-frame/long-production-aisle-beside-blue-sliver-cans-pvr-facility-31.png", alt: "Long production aisle beside blue sliver cans" }],
+              "06": [{ src: "../processed_images/technology-machinery/unit-2/06-ring-spinning/two-rieter-ring-frames-viewed-from-the-aisle-brochure-07-53.png", alt: "Two Rieter ring frames viewed from the aisle" }],
+              "07": [{ src: "../processed_images/technology-machinery/unit-2/07-winding/muratec-winding-line-seen-from-the-aisle-pvr-facility-20.png", alt: "Muratec winding line seen from the aisle" }],
+              "08": [{ src: "../processed_images/technology-machinery/unit-2/08-yarn-handling-cleaning/green-machine-housings-and-overhead-service-units-pvr-facility-23.png", alt: "Green machine housings and overhead service units" }],
+              "09": [{ src: "../processed_images/technology-machinery/unit-2/09-quality-control-testing/finished-yarn-cones-on-winding-stations-pvr-facility-22.png", alt: "Finished yarn cones on winding stations" }],
+              "10": [{ src: "../processed_images/technology-machinery/unit-2/10-humidification-waste-management/ducted-fibre-preparation-machine-with-ladder-pvr-facility-05.png", alt: "Ducted fibre preparation machine with a ladder" }]
+            },
             categoryNames: {
               "08": "Yarn Handling & Cleaning",
               "10": "Humidification & Waste Management"
@@ -248,13 +272,48 @@ permalink: /technology-machinery
         const prev = catalogue.querySelector("[data-category-prev]");
         const next = catalogue.querySelector("[data-category-next]");
         const imageFrame = catalogue.querySelector("[data-image-frame]");
+        const imageControls = catalogue.querySelector("[data-image-controls]");
+        const imageCount = catalogue.querySelector("[data-image-count]");
+        const imagePrev = catalogue.querySelector("[data-image-prev]");
+        const imageNext = catalogue.querySelector("[data-image-next]");
+        const machineryImage = catalogue.querySelector("[data-machinery-image]");
 
         let selectedUnit = "unit1";
         let selectedCategory = 0;
+        let selectedPhotoIndex = 0;
 
         function getCategoryName(category) {
           const unitData = machineryData[selectedUnit];
           return unitData.categoryNames?.[category.id] || category.name;
+        }
+
+        function updatePhoto() {
+          const category = categories[selectedCategory];
+          const photos = machineryData[selectedUnit].photos[category.id] || [];
+
+          if (photos.length === 0) {
+            machineryImage.removeAttribute("src");
+            machineryImage.alt = "";
+            imageControls.hidden = true;
+            imageFrame.hidden = true;
+            return;
+          }
+
+          selectedPhotoIndex = (selectedPhotoIndex + photos.length) % photos.length;
+          const photo = photos[selectedPhotoIndex];
+          machineryImage.src = photo.src;
+          machineryImage.alt = photo.alt;
+          imageCount.textContent = `${selectedPhotoIndex + 1} / ${photos.length}`;
+          imageControls.hidden = photos.length < 2;
+          imageFrame.hidden = false;
+        }
+
+        function syncUnitButtons() {
+          unitButtons.forEach(button => {
+            const active = button.dataset.unit === selectedUnit;
+            button.classList.toggle("is-active", active);
+            button.setAttribute("aria-pressed", String(active));
+          });
         }
 
         nav.innerHTML = categories.map((category, index) => `
@@ -292,7 +351,8 @@ permalink: /technology-machinery
             meta.textContent = data.label.toUpperCase();
             heading.textContent = getCategoryName(category);
             list.innerHTML = details.map(item => `<li>${item}</li>`).join("");
-            imageFrame.hidden = true;
+            selectedPhotoIndex = 0;
+            updatePhoto();
 
             [...nav.querySelectorAll("[data-category-index]")].forEach((button, index) => {
               const active = index === selectedCategory;
@@ -301,20 +361,18 @@ permalink: /technology-machinery
             });
 
             select.value = String(selectedCategory);
-            prev.disabled = selectedCategory === 0;
-            next.disabled = selectedCategory === categories.length - 1;
+            prev.disabled = selectedCategory === 0 && selectedUnit === "unit1";
+            next.disabled = selectedCategory === categories.length - 1 && selectedUnit === "unit2";
             panel.classList.remove("is-changing");
           }, immediate ? 0 : 170);
         }
 
         unitButtons.forEach(button => {
           button.addEventListener("click", () => {
+            const unitChanged = selectedUnit !== button.dataset.unit;
             selectedUnit = button.dataset.unit;
-            unitButtons.forEach(item => {
-              const active = item === button;
-              item.classList.toggle("is-active", active);
-              item.setAttribute("aria-pressed", String(active));
-            });
+            if (unitChanged) selectedCategory = 0;
+            syncUnitButtons();
             render();
           });
         });
@@ -331,19 +389,60 @@ permalink: /technology-machinery
           render();
         });
 
+        imagePrev.addEventListener("click", () => {
+          const photos = machineryData[selectedUnit].photos[categories[selectedCategory].id] || [];
+          selectedPhotoIndex -= 1;
+          if (selectedPhotoIndex < 0) selectedPhotoIndex = photos.length - 1;
+          updatePhoto();
+        });
+
+        imageNext.addEventListener("click", () => {
+          selectedPhotoIndex += 1;
+          updatePhoto();
+        });
+
         prev.addEventListener("click", () => {
           if (selectedCategory > 0) {
             selectedCategory -= 1;
-            render();
+          } else if (selectedUnit === "unit2") {
+            selectedUnit = "unit1";
+            selectedCategory = categories.length - 1;
+            syncUnitButtons();
+          } else {
+            return;
           }
+          render();
         });
 
         next.addEventListener("click", () => {
           if (selectedCategory < categories.length - 1) {
             selectedCategory += 1;
-            render();
+          } else if (selectedUnit === "unit1") {
+            selectedUnit = "unit2";
+            selectedCategory = 0;
+            syncUnitButtons();
+          } else {
+            return;
           }
+          render();
         });
+
+        render(true);
+      })();
+
+      document
+        .querySelector(".pv-menu")
+        ?.addEventListener("click", function () {
+          const n = document.querySelector(".pv-nav");
+          n.classList.toggle("open");
+          this.setAttribute(
+            "aria-expanded",
+            String(n.classList.contains("open")),
+          );
+        });
+    </script>
+  </body>
+</html>
 
         render(true);
       })();
