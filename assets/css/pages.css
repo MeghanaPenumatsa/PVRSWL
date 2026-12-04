@@ -80,6 +80,11 @@ body {
   display: flex;
   align-items: center;
 }
+.home-hero {
+  background:
+    linear-gradient(90deg, rgba(5, 24, 39, 0.86) 0%, rgba(5, 24, 39, 0.66) 48%, rgba(5, 24, 39, 0.2) 100%),
+    url("../../processed_images/home/homepage-hero/mill-exterior-with-rooftop-solar-panels-brochure-01-24.png") center 56% / cover no-repeat;
+}
 .pv-hero h1 {
   width: 100%;
   max-width: none;
@@ -148,6 +153,24 @@ main h2 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+}
+.home-technology-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 44px;
+}
+.home-technology-intro .section-heading {
+  margin-bottom: 0;
+}
+.home-technology-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  object-position: center 54%;
+  border-radius: 4px;
+  box-shadow: 0 16px 38px rgba(36, 87, 127, 0.16);
 }
 .pv-grid-4 {
   display: grid;
@@ -1028,6 +1051,7 @@ main h2 {
   .pv-grid-2,
   .pv-grid-3,
   .pv-grid-4,
+  .home-technology-intro,
   .pv-gallery,
   .pv-contact-grid,
   .pv-footer-grid {
@@ -1035,6 +1059,12 @@ main h2 {
   }
   .pv-hero {
     min-height: 600px;
+  }
+  .home-technology-intro {
+    gap: 28px;
+  }
+  .home-technology-image {
+    height: 380px;
   }
   .pv-page-hero {
     padding: 70px 0;
