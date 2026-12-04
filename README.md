@@ -15,6 +15,7 @@ This is an **original, lightweight, locally runnable implementation inspired by 
 - `routes/about-us.html` — company story
 - `routes/product-specifications.html` — yarn specifications
 - `routes/technology-machinery.html` — spinning process and machinery
+- `routes/manufacturing.html` — cotton yarn manufacturing process
 - `routes/sustainability.html` — sustainability information
 - `routes/gallery.html` — photo and video gallery
 - `routes/contact-us.html` — contact details and email-draft form
