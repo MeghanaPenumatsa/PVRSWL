@@ -1,5 +1,5 @@
 1. In home.html page - i want these changes
-1.1 make PVR SPINNING AND WEAVING LIMITED IN BIGGER FONT AND precision cotton yarn purposeful manufacturing. in sa little smaller font.
+1.1 make PVR SPINNING AND WEAVING LIMITED IN BIGGER FONT AND “Excellence Woven into Every Fiber” in a little smaller font.
 1.2 remove ABOUT PVR sub head
 1.3 remove everything about sustainability
 1.4 in conact details - phone number and email should be on top and then address at the bottom

@@ -8,18 +8,16 @@
 body {
   background: #ffffff;
 }
-.brand-mark {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, var(--pv-gold), #d8a24a);
-  color: var(--pv-green);
-  display: grid;
-  place-items: center;
-  font-weight: 900;
+.pv-header .brand {
+  min-width: 0;
+  flex: 0 0 auto;
+  gap: 0;
 }
-.brand-sub {
-  color: #ffffff;
+.pv-header .brand img {
+  display: block;
+  width: 160px;
+  height: 78px;
+  object-fit: contain;
 }
 .pv-header {
   position: sticky;
@@ -83,7 +81,27 @@ body {
   align-items: center;
 }
 .pv-hero h1 {
+  width: 100%;
+  max-width: none;
+  margin-bottom: 0;
+}
+.pv-hero .pv-kicker {
+  display: block;
   max-width: 780px;
+  margin: 8px 0 24px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+}
+.pv-hero .home-tagline {
+  color: var(--pv-gold);
+  font-weight: 800;
+  margin-bottom: 0;
+}
+.pv-hero h1 + .home-tagline {
+  margin-top: 20px;
 }
 .pv-hero p {
   color: #ffffff;
@@ -96,6 +114,12 @@ body {
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 0.18em;
+}
+main .pv-kicker {
+  font-size: calc(12px + 2pt);
+}
+main h2 {
+  font-size: calc(clamp(2.1rem, 3.6vw, 3.9rem) - 2pt);
 }
 .pv-grid-2 {
   display: grid;
@@ -327,5 +351,9 @@ body {
   }
   .pv-card {
     padding: 22px;
+  }
+  .pv-header .brand img {
+    width: 132px;
+    height: 64px;
   }
 }

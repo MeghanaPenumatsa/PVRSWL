@@ -30,7 +30,7 @@ This is an **original, lightweight, locally runnable implementation inspired by 
 3. In `assets/js/main.js`, change `hello@yourmill.example` to the real inquiry email. The contact form uses a mailto link and requires the visitor to have an email application. For a real submission workflow, connect a form backend (e.g., Formspree, Netlify Forms, or a custom endpoint).
 4. Replace each image under `assets/images/` with a licensed original photograph of the mill, cotton, yarn cones, equipment, and staff. If using different image formats, update the matching HTML/CSS references.
 5. Replace example product offerings with the real mill products, specifications, and standards. Avoid unverified claims.
-6. Replace the logo and brand colors in `assets/images/brand-mark.svg` and `assets/css/style.css`.
+6. Replace the supplied logo at `assets/images/PVR Logo.png` to update the header branding, and adjust colors in `assets/css/style.css` as needed.
 7. Add your privacy notice if you collect personal data via a web form or analytics.
 
 ## Original Fablio theme
