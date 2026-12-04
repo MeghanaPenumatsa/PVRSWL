@@ -1066,7 +1066,7 @@ main h2 {
 .machinery-category-button:focus-visible,
 .machinery-nav-button:focus-visible,
 .machinery-image-controls button:focus-visible,
-.machinery-mobile-selector select:focus-visible {
+.machinery-category-trigger:focus-visible {
   outline: 3px solid rgba(36, 87, 127, 0.24);
   outline-offset: 2px;
 }
@@ -1221,24 +1221,104 @@ main h2 {
     display: none;
   }
   .machinery-mobile-selector {
+    position: relative;
+    z-index: 5;
     display: block;
     margin-bottom: 20px;
   }
-  .machinery-mobile-selector label {
+  .machinery-mobile-selector-label {
     display: block;
-    margin-bottom: 7px;
+    margin-bottom: 9px;
     color: var(--color-secondary);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 800;
   }
-  .machinery-mobile-selector select {
+  .machinery-category-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     width: 100%;
-    min-height: 48px;
-    border: 1px solid #dce4eb;
-    border-radius: 7px;
-    background: #ffffff;
+    min-height: 58px;
+    border: 1px solid #cbd8e3;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7f9fb 100%);
     color: var(--color-secondary);
-    padding: 10px 40px 10px 12px;
+    padding: 14px 48px 14px 16px;
+    box-shadow: 0 4px 12px rgba(36, 87, 127, 0.08);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: left;
+    line-height: 1.35;
+  }
+  .machinery-category-trigger:focus-visible {
+    border-color: #22557c;
+    box-shadow: 0 0 0 4px rgba(36, 87, 127, 0.14);
+    outline: none;
+  }
+  .machinery-select-chevron {
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    margin: -5px 2px 0 0;
+    border-right: 2px solid #22557c;
+    border-bottom: 2px solid #22557c;
+    transform: rotate(45deg);
+    transition: transform 160ms ease;
+  }
+  .machinery-category-trigger[aria-expanded="true"] .machinery-select-chevron {
+    margin-top: 5px;
+    transform: rotate(225deg);
+  }
+  .machinery-category-options {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    max-height: min(52vh, 360px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #d5e0e9;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 7px;
+    box-shadow: 0 16px 36px rgba(17, 43, 62, 0.2);
+  }
+  .machinery-category-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    border-radius: 8px;
+    color: #35566f;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.35;
+    cursor: pointer;
+  }
+  .machinery-category-option-number {
+    flex: 0 0 26px;
+    color: #71879a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  .machinery-category-option.is-selected {
+    background: #eaf2f8;
+    color: #174e76;
+  }
+  .machinery-category-option.is-selected::after {
+    margin-left: auto;
+    color: #22557c;
+    content: "✓";
+    font-size: 16px;
+    font-weight: 900;
+  }
+  .machinery-category-option:focus-visible {
+    outline: 2px solid #22557c;
+    outline-offset: -2px;
   }
   .machinery-category-meta {
     margin-top: 18px;
@@ -1250,11 +1330,13 @@ main h2 {
     display: none;
   }
   .machinery-category-controls {
-    flex-direction: column;
-    gap: 10px;
+    flex-direction: row;
+    gap: 12px;
   }
   .machinery-nav-button {
+    flex: 1 1 0;
     min-width: 0;
+    min-height: 48px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

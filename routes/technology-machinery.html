@@ -124,8 +124,12 @@ permalink: /technology-machinery
               <nav class="machinery-category-nav" aria-label="Machinery categories" data-category-nav></nav>
 
               <div class="machinery-mobile-selector">
-                <label for="machinery-category-select">Machinery category</label>
-                <select id="machinery-category-select" data-category-select></select>
+                <span class="machinery-mobile-selector-label" id="machinery-category-label">Machinery category</span>
+                <button class="machinery-category-trigger" id="machinery-category-trigger" type="button" aria-labelledby="machinery-category-label machinery-category-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="machinery-category-options">
+                  <span id="machinery-category-value">01 · Blowroom &amp; Fibre Preparation</span>
+                  <span class="machinery-select-chevron" aria-hidden="true"></span>
+                </button>
+                <div class="machinery-category-options" id="machinery-category-options" role="listbox" aria-labelledby="machinery-category-label" hidden></div>
               </div>
 
               <article class="machinery-detail-panel" data-detail-panel aria-live="polite">
@@ -267,7 +271,10 @@ permalink: /technology-machinery
 
         const unitButtons = [...catalogue.querySelectorAll("[data-unit]")];
         const nav = catalogue.querySelector("[data-category-nav]");
-        const select = catalogue.querySelector("[data-category-select]");
+        const categoryTrigger = catalogue.querySelector("[aria-controls='machinery-category-options']");
+        const categoryValue = catalogue.querySelector("#machinery-category-value");
+        const categoryOptions = catalogue.querySelector("#machinery-category-options");
+        const mobileSelector = catalogue.querySelector(".machinery-mobile-selector");
         const panel = catalogue.querySelector("[data-detail-panel]");
         const description = catalogue.querySelector("[data-unit-description]");
         const meta = catalogue.querySelector("[data-category-meta]");
@@ -328,9 +335,63 @@ permalink: /technology-machinery
           </button>
         `).join("");
 
-        select.innerHTML = categories.map((category, index) =>
-          `<option value="${index}">${category.id} · ${getCategoryName(category)}</option>`
-        ).join("");
+        function updateCategoryDropdown() {
+          categoryValue.textContent = `${categories[selectedCategory].id} · ${getCategoryName(categories[selectedCategory])}`;
+          categoryOptions.innerHTML = categories.map((category, index) => `
+            <div class="machinery-category-option${index === selectedCategory ? " is-selected" : ""}" role="option" aria-selected="${index === selectedCategory}" tabindex="-1" data-mobile-category-index="${index}">
+              <span class="machinery-category-option-number">${category.id}</span>
+              <span>${getCategoryName(category)}</span>
+            </div>
+          `).join("");
+        }
+
+        function closeCategoryDropdown(returnFocus = false) {
+          categoryOptions.hidden = true;
+          categoryTrigger.setAttribute("aria-expanded", "false");
+          if (returnFocus) categoryTrigger.focus();
+        }
+
+        categoryTrigger.addEventListener("click", () => {
+          const opening = categoryOptions.hidden;
+          categoryOptions.hidden = !opening;
+          categoryTrigger.setAttribute("aria-expanded", String(opening));
+          if (opening) {
+            categoryOptions.querySelector('[aria-selected="true"]')?.focus();
+          }
+        });
+
+        categoryOptions.addEventListener("click", event => {
+          const option = event.target.closest("[data-mobile-category-index]");
+          if (!option) return;
+          selectedCategory = Number(option.dataset.mobileCategoryIndex);
+          closeCategoryDropdown(true);
+          render();
+        });
+
+        categoryOptions.addEventListener("keydown", event => {
+          const options = [...categoryOptions.querySelectorAll("[role='option']")];
+          const currentIndex = options.indexOf(document.activeElement);
+          let nextIndex = currentIndex;
+          if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % options.length;
+          else if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + options.length) % options.length;
+          else if (event.key === "Home") nextIndex = 0;
+          else if (event.key === "End") nextIndex = options.length - 1;
+          else if (event.key === "Escape") {
+            event.preventDefault();
+            closeCategoryDropdown(true);
+            return;
+          } else if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            document.activeElement.click();
+            return;
+          } else return;
+          event.preventDefault();
+          options[nextIndex]?.focus();
+        });
+
+        document.addEventListener("click", event => {
+          if (!mobileSelector.contains(event.target)) closeCategoryDropdown();
+        });
 
         function render(immediate = false) {
           const data = machineryData[selectedUnit];
@@ -345,9 +406,7 @@ permalink: /technology-machinery
             </button>
           `).join("");
 
-          select.innerHTML = categories.map((item, index) =>
-            `<option value="${index}">${item.id} · ${getCategoryName(item)}</option>`
-          ).join("");
+          updateCategoryDropdown();
 
           if (!immediate) panel.classList.add("is-changing");
           window.setTimeout(() => {
@@ -364,7 +423,6 @@ permalink: /technology-machinery
               button.setAttribute("aria-pressed", String(active));
             });
 
-            select.value = String(selectedCategory);
             prev.disabled = selectedCategory === 0 && selectedUnit === "unit1";
             next.disabled = selectedCategory === categories.length - 1 && selectedUnit === "unit2";
             panel.classList.remove("is-changing");
@@ -385,11 +443,6 @@ permalink: /technology-machinery
           const button = event.target.closest("[data-category-index]");
           if (!button) return;
           selectedCategory = Number(button.dataset.categoryIndex);
-          render();
-        });
-
-        select.addEventListener("change", () => {
-          selectedCategory = Number(select.value);
           render();
         });
 
